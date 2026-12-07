@@ -160,21 +160,21 @@ html.cc #spot{display:block}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s}
 .rv.v{opacity:1;transform:none}
 
-/* Hero orbs, 3D coin, About 3D logo stack */
+/* Hero orbs, single crisp 3D emblem, About 3D sway emblem */
 .orb{filter:blur(70px);opacity:.35;animation:orbFloat 9s ease-in-out infinite}
 .orb-2{animation-delay:-4s}
 @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
 
 .coin-stage{perspective:900px}
-.coin{transform-style:preserve-3d;animation:spin 7s linear infinite}
+.coin{animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotateY(360deg)}}
 
 .stack-stage{perspective:900px}
-.stack-inner{transform-style:preserve-3d;animation:sway 9s ease-in-out infinite}
+.stack-inner{animation:sway 9s ease-in-out infinite}
 .stack-stage:hover .stack-inner{animation-play-state:paused}
 @keyframes sway{
-  0%,100%{transform:rotateY(-28deg) rotateX(8deg)}
-  50%{transform:rotateY(28deg) rotateX(-6deg)}
+  0%,100%{transform:rotateY(-24deg) rotateX(6deg)}
+  50%{transform:rotateY(24deg) rotateX(-6deg)}
 }
 .ring-glow{animation:ringPulse 3s ease-in-out infinite}
 @keyframes ringPulse{
@@ -270,6 +270,7 @@ html.cc #spot{display:block}
 const { useState, useEffect, useRef, useCallback } = React;
 
 const PHONE = "919642626789";
+const ALT_PHONE = "+91 80195 92020";
 const OFFICIAL_URL = "https://www.pranavdevelopers.info/";
 const IG_URL = "https://www.instagram.com/pranav.developers/";
 const IG_EMBED_URL = "https://www.instagram.com/pranav.developers/embed";
@@ -279,136 +280,259 @@ const YT_URL = "https://www.youtube.com/@PRANAV-i9s";
 
 const LOGO_FB = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#0b0b10" stroke="#d4af37" stroke-width="4"/><text x="60" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="62" fill="#d4af37">P</text></svg>');
 
+const COMPANY_KB = {
+  name: "Pranav Developers",
+  ceo: "Mr. N. L. Narasimham (M.B.A.)",
+  role: "Managing Director & CEO",
+  founded: "2013",
+  venturesCount: "20+ ventures delivered since 2013; 10 ongoing ventures (6 in Rajahmundry, 4 in Machilipatnam)",
+  officeAddress: "Kelam Classic Apartment, 204, Old Somalamma Temple Rd, Syamala Nagar, Gandhipuram, Rajamahendravaram, Andhra Pradesh 533103",
+  phone: "+91 96426 26789",
+  enquiryPhone: "+91 80195 92020",
+  quote: "Success is never given—it is built through vision, integrity, perseverance, and the courage to create opportunities.",
+  approvals: "RERA, RUDA (Rajahmundry Urban Development Authority), and MUDA (Machilipatnam Urban Development Authority) approved layouts with 100% clear titles, LP numbers, and link documents.",
+  nri: "Dedicated NRI support: live video walkthroughs, geo-tagged WhatsApp progress updates, NRE/NRO payment guidance, GPA registration support, and arranged family site visits."
+};
+
 const PROJ = [
   {
     n: "Pranav Srivari Smart City",
     c: "Rajahmundry",
+    loc: "Near Madhurapudi Airport, Rajahmundry",
+    approvals: "RUDA & RERA Approved · 45 Acres",
     d: "45-acre RUDA & RERA approved gated community near Madhurapudi Airport with world-class amenities and strong investment potential.",
     k: "srivari smart",
+    keywords: ["srivari", "smart city", "madhurapudi", "airport"],
     a: "#d4af37",
     b: "#7a5c10",
     s: "cur",
     img: "assets/proj-srivari.png",
     logo: "assets/logo-srivari.png",
     url: "https://www.pranavdevelopers.info/pranav-srivari-smart-city",
-    highlights: ["45-acre gated layout", "Near Madhurapudi Airport", "RUDA & RERA approved"]
+    highlights: ["45-acre gated layout", "Near Madhurapudi Airport", "RUDA & RERA approved", "Amphitheatre & landscaped parks"],
+    gallery: [
+      { src: "assets/proj-srivari.png", cap: "Grand Entrance Gate — Pranav Srivari Smart City" },
+      { src: "assets/srivari-aerial.png", cap: "Aerial Avenue & Master Layout View" },
+      { src: "assets/srivari-amphi.png", cap: "Modern Amphitheatre & Community Plaza" },
+      { src: "assets/srivari-garden.png", cap: "Community Garden & Children's Play Area" },
+      { src: "assets/srivari-park.png", cap: "Landscaped Green Park Aerial View" },
+      { src: "assets/srivari-layout.jpg", cap: "Full Plot Layout & Road Network" },
+      { src: "assets/airport.png", cap: "Nearby Madhurapudi Airport Terminal" },
+      { src: "assets/srivari-map.jpg", cap: "Location Map Near Madhurapudi Airport" }
+    ]
   },
   {
     n: "Pranav SS Nagar",
     c: "Rajahmundry",
+    loc: "Buchiyya Nagar, Morampudi, Rajahmundry Municipal Corporation",
+    approvals: "RUDA Approved · Ready-to-Build Plots",
     d: "Premium ready-to-build residential plots at Buchiyya Nagar, Morampudi inside Rajahmundry Municipal Corporation.",
     k: "ss nagar",
+    keywords: ["ss nagar", "buchiyya", "morampudi"],
     a: "#9fb4c7",
     b: "#3b4f63",
     s: "cur",
     img: "assets/proj-ss-nagar.jpg",
     logo: "assets/logo-ss-nagar.png",
     url: "https://www.pranavdevelopers.info/pranav-ss-nagar",
-    highlights: ["RUDA-approved project", "Ready-to-build plots", "Morampudi, Rajahmundry"]
+    highlights: ["RUDA-approved project", "Ready-to-build plots", "Buchiyya Nagar, Morampudi"],
+    gallery: [
+      { src: "assets/proj-ss-nagar.jpg", cap: "Pranav SS Nagar Residential Overview" },
+      { src: "assets/ss-road.jpg", cap: "Wide Internal Blacktop & CC Roads" },
+      { src: "assets/ss-park.jpg", cap: "Developed Community Park & Greenery" },
+      { src: "assets/ss-layout.jpg", cap: "Approved Plot Layout Plan" },
+      { src: "assets/ss-map.jpg", cap: "Location Map — Morampudi, Rajahmundry" }
+    ]
   },
   {
     n: "Pranav's Farm Houses",
     c: "Rajahmundry",
+    loc: "Rajahmundry City Limits (Phase I & Phase II)",
+    approvals: "Phase I & Phase II · Kerala & Manduva Styles",
     d: "Pranav CR Farm Houses (Phase I & II) featuring Kerala-style and Manduva houses inside Rajahmundry city limits.",
     k: "farm",
+    keywords: ["farm", "cr farm", "kerala", "manduva"],
     a: "#8fbf7a",
     b: "#2f5a2a",
     s: "cur",
     img: "assets/proj-farm.jpg",
     logo: "assets/logo-farm.jpg",
     url: "https://www.pranavdevelopers.info/pranavs-farm-houses",
-    highlights: ["Phase I & Phase II", "Kerala & Manduva styles", "Rajahmundry city limits"]
+    highlights: ["Phase I & Phase II", "Kerala & Manduva styles", "Rajahmundry city limits"],
+    gallery: [
+      { src: "assets/proj-farm.jpg", cap: "Kerala-Style Farm House Elevation (Phase II)" },
+      { src: "assets/farm-manduva.jpg", cap: "Traditional Manduva House Design" },
+      { src: "assets/farm-courtyard.jpg", cap: "Manduva Courtyard Architecture Detail" },
+      { src: "assets/farm-aerial.jpg", cap: "Aerial Lawn, Tiled Roof & Open Space" },
+      { src: "assets/farm-phase1.jpg", cap: "Phase I Farm House Garden & Pool" },
+      { src: "assets/farm-floorplans.jpg", cap: "1 BHK & 2 BHK Floor Plans" },
+      { src: "assets/farm-layout.jpg", cap: "Phase I Master Layout & Specifications" }
+    ]
   },
   {
     n: "Pranav Pride",
     c: "Rajahmundry",
+    loc: "Beside NH 16 near GSL Medical College, Rajahmundry",
+    approvals: "Clear-Title Open Plots · NH 16 Corridor",
     d: "Where location meets opportunity—premium residential open plots beside NH 16 near GSL Medical College, Rajahmundry.",
     k: "pride",
+    keywords: ["pride", "nannaya", "diwancheruvu"],
     a: "#c9a0dc",
     b: "#5a2d73",
     s: "cur",
     img: "assets/proj-pride.jpg",
     logo: "assets/logo-pride.png",
     url: "https://www.pranavdevelopers.info/pranav-pride",
-    highlights: ["Beside NH 16", "Near GSL Medical College", "Clear-title open plots"]
+    highlights: ["Beside NH 16", "Near GSL Medical College", "Close to Nannaya University & GIET"],
+    gallery: [
+      { src: "assets/proj-pride.jpg", cap: "Residential Open Plots & Internal Roads" },
+      { src: "assets/pride-layout.png", cap: "Complete Pranav Pride Site Layout" },
+      { src: "assets/pride-gsl.png", cap: "Nearby Landmark: GSL Medical College" },
+      { src: "assets/pride-nannaya.png", cap: "Nearby Landmark: Adikavi Nannaya University" },
+      { src: "assets/pride-giet.png", cap: "Nearby Landmark: GIET University" }
+    ]
   },
   {
     n: "Pranav Shine",
     c: "Rajahmundry",
+    loc: "Opposite GSL Medical College, NH 16, Rajanagaram, Rajahmundry",
+    approvals: "Approved Residential Layout · NH 16",
     d: "A smart choice for your future—well-connected residential plots opposite GSL Medical College, Rajanagaram, Rajahmundry.",
     k: "shine",
+    keywords: ["shine", "rajanagaram", "gsl"],
     a: "#f2d98a",
     b: "#8a6a1c",
     s: "cur",
     img: "assets/proj-shine.png",
     logo: "assets/logo-shine.png",
     url: "https://www.pranavdevelopers.info/pranav-shine",
-    highlights: ["Opposite GSL Medical College", "NH 16 connectivity", "Grand entrance arch"]
+    highlights: ["Opposite GSL Medical College", "NH 16 connectivity", "Grand entrance arch"],
+    gallery: [
+      { src: "assets/proj-shine.png", cap: "Pranav Shine Entrance Arch Visualization" },
+      { src: "assets/shine-entry.png", cap: "Welcoming Gated Entry Concept" },
+      { src: "assets/shine-roads.png", cap: "Connected Community Streets" },
+      { src: "assets/shine-family.png", cap: "Family Living & Open Spaces" },
+      { src: "assets/shine-layout.png", cap: "Complete Brochure Master Layout" },
+      { src: "assets/shine-map.png", cap: "Location Map — NH 16 & Rajanagaram Junction" }
+    ]
   },
   {
     n: "Pranav Grand Villas",
     c: "Rajahmundry",
+    loc: "Chakradwarabandham, opposite GSL Medical College, Rajahmundry",
+    approvals: "Phase II Villas & Villa Plots",
     d: "Phase II luxury villas & villa plots at Chakradwarabandham opposite GSL Medical College, Rajahmundry.",
     k: "villa",
+    keywords: ["villa", "grand villas", "chakradwarabandham", "duplex"],
     a: "#e0a38b",
     b: "#7a3b28",
     s: "cur",
     img: "assets/proj-villas.jpg",
     logo: "assets/logo-villas.jpg",
     url: "https://www.pranavdevelopers.info/pranav-grand-villas-rajahmundry",
-    highlights: ["Phase II Chakradwarabandham", "Independent villas & plots", "East & duplex plans"]
+    highlights: ["Phase II Chakradwarabandham", "Independent villas & plots", "1058 sq.ft East & 2268 sq.ft Duplex plans"],
+    gallery: [
+      { src: "assets/proj-villas.jpg", cap: "Independent Villa Elevation Concept" },
+      { src: "assets/villas-entrance.jpg", cap: "Community Entrance Arch Concept" },
+      { src: "assets/villas-row.jpg", cap: "Villa Streetscape Perspective" },
+      { src: "assets/villas-duplex.jpg", cap: "Luxury Duplex Elevation View" },
+      { src: "assets/villas-eastplan.png", cap: "East-Facing 1058 Sq.Ft House Plan" },
+      { src: "assets/villas-duplexplan.png", cap: "West-Facing 2268 Sq.Ft Duplex Plan" },
+      { src: "assets/villas-map.png", cap: "Grand Villas Location Map" }
+    ]
   },
   {
     n: "PNJ Township",
     c: "Machilipatnam",
+    loc: "Hussainpalem, beside Satyabharathi School, Machilipatnam–Pedana Rd",
+    approvals: "MUDA Approved · 30 & 40 ft CC Roads",
     d: "MUDA-approved premium gated community at Hussainpalem, Machilipatnam–Pedana Road with 30 & 40 ft CC roads.",
     k: "pnj",
+    keywords: ["pnj", "pedana", "satyabharathi"],
     a: "#8bc7d9",
     b: "#1f5668",
     s: "cur",
     img: "assets/proj-pnj.jpg",
     logo: "assets/logo-pnj.png",
     url: "https://www.pranavdevelopers.info/pnj-township-machilipatnam",
-    highlights: ["MUDA-approved layout", "30 & 40 ft CC roads", "Hussainpalem, Machilipatnam"]
+    highlights: ["MUDA-approved layout", "30 & 40 ft CC roads", "Hussainpalem, Machilipatnam"],
+    gallery: [
+      { src: "assets/proj-pnj.jpg", cap: "PNJ Township Wide Road Infrastructure" },
+      { src: "assets/pnj-layout.jpg", cap: "PNJ Township Master Plot Layout" },
+      { src: "assets/pnj-park.jpg", cap: "Children's Park & Green Zone" },
+      { src: "assets/pnj-fountain.jpg", cap: "Landscaped Recreation & Fountain Plaza" },
+      { src: "assets/pnj-map.jpg", cap: "Location Map Between Machilipatnam & Pedana" }
+    ]
   },
   {
     n: "Pranav Port City",
     c: "Machilipatnam",
+    loc: "7th Ward, Machilipatnam Municipality (Near Machilipatnam Port)",
+    approvals: "Port-Corridor Plotted Development",
     d: "Port-city plotted development in Machilipatnam Municipality (7th Ward) near Machilipatnam Port with highway access.",
     k: "port",
+    keywords: ["port city", "port", "7th ward", "manginapudi"],
     a: "#7fa6e0",
     b: "#1d3a7a",
     s: "cur",
     img: "assets/proj-port.jpg",
     logo: "assets/logo-port.jpg",
     url: "https://www.pranavdevelopers.info/pranav-port-city-machilipatnam",
-    highlights: ["Near Machilipatnam Port", "7th Ward Municipality", "Site visits available"]
+    highlights: ["Near Machilipatnam Port", "7th Ward Municipality", "Site visits available"],
+    gallery: [
+      { src: "assets/proj-port.jpg", cap: "Pranav Port City Entrance Gate Concept" },
+      { src: "assets/port-layout.png", cap: "Complete Port City Plot Layout" },
+      { src: "assets/port-port.jpg", cap: "Machilipatnam Port Growth Corridor" },
+      { src: "assets/port-beach.jpg", cap: "Nearby Manginapudi Beach" },
+      { src: "assets/port-map.png", cap: "Port City Location Map in Machilipatnam" }
+    ]
   },
   {
     n: "Pranav's VSK Township",
     c: "Machilipatnam",
+    loc: "Near Chilakalapudi Railway Station & Manginapudi Beach Road, Machilipatnam",
+    approvals: "Phase 2 Plotted Township",
     d: "Phase 2 plotted township near Chilakalapudi Railway Station and Manginapudi Beach Road in Machilipatnam.",
     k: "vsk",
+    keywords: ["vsk", "chilakalapudi", "panduranga"],
     a: "#d9b88b",
     b: "#6b4a1f",
     s: "cur",
     img: "assets/proj-vsk.jpg",
     logo: "assets/logo-vsk.jpg",
     url: "https://www.pranavdevelopers.info/vsk-township-machilipatnam",
-    highlights: ["Phase 2 township", "Near Chilakalapudi station", "Manginapudi Beach Rd"]
+    highlights: ["Phase 2 township", "Near Chilakalapudi station", "Manginapudi Beach Rd"],
+    gallery: [
+      { src: "assets/proj-vsk.jpg", cap: "VSK Township Residential Community View" },
+      { src: "assets/vsk-layout.png", cap: "Full VSK Township Plot Plan & Area Schedule" },
+      { src: "assets/vsk-railway.jpg", cap: "Nearby Chilakalapudi Railway Station" },
+      { src: "assets/vsk-temple.jpg", cap: "Nearby Sri Panduranga Swamy Temple" },
+      { src: "assets/vsk-map.png", cap: "VSK Township Location Map" }
+    ]
   },
   {
     n: "Pranav Neo City",
     c: "Machilipatnam",
+    loc: "Adjacent to NH 216A, Hussainpalem, Machilipatnam",
+    approvals: "MUDA Approved · 10 Acres",
     d: "10-acre MUDA-approved modern gated community adjacent to NH 216A at Hussainpalem, Machilipatnam.",
     k: "neo",
+    keywords: ["neo", "216a", "hussainpalem"],
     a: "#b0e0c4",
     b: "#1f6b4a",
     s: "cur",
     img: "assets/proj-neo.jpg",
     logo: "assets/logo-neo.jpg",
     url: "https://www.pranavdevelopers.info/pranav-neo-city-machilipatnam",
-    highlights: ["10-acre gated community", "Adjacent to NH 216A", "MUDA-approved project"]
+    highlights: ["10-acre gated community", "Adjacent to NH 216A", "MUDA-approved project"],
+    gallery: [
+      { src: "assets/proj-neo.jpg", cap: "Pranav Neo City Colony Visualization" },
+      { src: "assets/neo-roads.png", cap: "Connected Blacktop Streets & Avenues" },
+      { src: "assets/neo-aerial.png", cap: "Planned Neighbourhood Aerial Illustration" },
+      { src: "assets/neo-layout.png", cap: "Complete Neo City Master Plot Layout" },
+      { src: "assets/neo-port.png", cap: "Nearby Machilipatnam Port Connectivity" },
+      { src: "assets/neo-map.png", cap: "Location Map Along NH 216A" }
+    ]
   }
 ];
 
@@ -468,7 +592,7 @@ const REEL_SLIDES = [
   },
   {
     title: "All Ventures Showcase · pranavdevelopers.info",
-    subtitle: "Official overview reel embedded on pranavdevelopers.info",
+    subtitle: "Official overview video embedded on pranavdevelopers.info",
     src: CANVA_EMBED_URL,
     extUrl: OFFICIAL_URL,
     extLabel: "Watch on pranavdevelopers.info ↗"
@@ -479,24 +603,72 @@ function waUrl(text) {
   return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 }
 
+// Comprehensive knowledge-base chatbot for Pranav Developers
 function nyraReply(raw) {
   const q = raw.toLowerCase();
-  if (/phone|number|call|mobile|contact/.test(q)) {
-    return `📞 Call / WhatsApp: +${PHONE}`;
-  }
+
+  // 1. Specific project match (by keyword, name, or landmark)
   const hit = PROJ.find(
-    p => q.includes(p.k) || q.includes(p.n.toLowerCase()) || (p.k === "srivari smart" && q.includes("smart city"))
+    p =>
+      q.includes(p.k) ||
+      q.includes(p.n.toLowerCase()) ||
+      (p.keywords && p.keywords.some(kw => q.includes(kw)))
   );
   if (hit) {
-    return `${hit.n} (${hit.c})\n${hit.d}\nStatus: ${hit.s === "cur" ? "Ongoing" : "Completed"}\nSite visit kosam WhatsApp button tap cheyandi.`;
+    return `${hit.n} (${hit.c})\n📍 Location: ${hit.loc}\n✅ ${hit.approvals}\n📝 ${hit.d}\n✨ Highlights: ${hit.highlights.join(" · ")}\n🔗 Page: ${hit.url}\n\nSite visit kosam WhatsApp (${COMPANY_KB.phone}) tap cheyandi.`;
   }
-  if (/project|list|all/.test(q)) {
-    return PROJ.map(p => `• ${p.n} – ${p.c}`).join("\n");
+
+  // 2. CEO / Managing Director / Leadership / Founder
+  if (/ceo|md\b|managing director|founder|owner|leader|narasimham|head/.test(q)) {
+    return `👤 ${COMPANY_KB.role}: ${COMPANY_KB.ceo}\n🏛 Founded: ${COMPANY_KB.founded} (${COMPANY_KB.venturesCount})\n💬 "${COMPANY_KB.quote}"\n\nDirect contact: ${COMPANY_KB.phone}`;
   }
-  if (/price|rate|cost/.test(q)) {
-    return "Latest pricing kosam site visit book cheyandi – WhatsApp button tap cheyandi.";
+
+  // 3. Office Location / Address / Map / Directions
+  if (/address|office|where|map|direction|rajamahendravaram|gandhipuram|syamala|location/.test(q)) {
+    return `📍 Head Office (${COMPANY_KB.name}):\n${COMPANY_KB.officeAddress}\n\n📞 Phone / WhatsApp: ${COMPANY_KB.phone}\n🌐 Website: ${OFFICIAL_URL}`;
   }
-  return "Nenu Nyra. Project name (e.g. Smart City, Port City) leda 'phone number' adagandi.";
+
+  // 4. Phone / Call / Contact / WhatsApp
+  if (/phone|number|call|mobile|contact|whatsapp/.test(q)) {
+    return `📞 Call / WhatsApp: ${COMPANY_KB.phone}\n☎️ Project Desk: ${COMPANY_KB.enquiryPhone}\n📍 Office: ${COMPANY_KB.officeAddress}`;
+  }
+
+  // 5. City-specific queries
+  if (/rajahmundry|rjy/.test(q)) {
+    const rjy = PROJ.filter(p => p.c === "Rajahmundry");
+    return `🏙️ Rajahmundry Ongoing Ventures (${rjy.length}):\n` + rjy.map(p => `• ${p.n} — ${p.loc}`).join("\n") + `\n\nAsk any project name for layout & details!`;
+  }
+  if (/machilipatnam|mtm/.test(q)) {
+    const mtm = PROJ.filter(p => p.c === "Machilipatnam");
+    return `⚓ Machilipatnam Ongoing Ventures (${mtm.length}):\n` + mtm.map(p => `• ${p.n} — ${p.loc}`).join("\n") + `\n\nAsk any project name for layout & details!`;
+  }
+
+  // 6. NRI support & buying process
+  if (/nri|abroad|overseas|usa|uk|uae|gpa|video call/.test(q)) {
+    return `🌍 NRI Real Estate Support:\n${COMPANY_KB.nri}\n\nChecklist: Passport/OCI + PAN + NRE/NRO account (+ GPA if registering via family). Call/WhatsApp ${COMPANY_KB.phone} for a live video site tour.`;
+  }
+
+  // 7. Approvals / Legal / RERA / RUDA / MUDA
+  if (/rera|ruda|muda|approv|legal|document|title|ec\b/.test(q)) {
+    return `📜 Approvals & Legal Safety:\n${COMPANY_KB.approvals}\n\nWe provide RERA/RUDA/MUDA layout copies, link documents, and Encumbrance Certificate (EC) for verification before booking.`;
+  }
+
+  // 8. Company overview / About / History
+  if (/about|company|pranav|story|mission|vision|previous|history|2013/.test(q)) {
+    return `🏛️ ${COMPANY_KB.name} (Est. ${COMPANY_KB.founded})\nLED BY: ${COMPANY_KB.ceo}\n📊 Track Record: ${COMPANY_KB.venturesCount}\n📍 Office: ${COMPANY_KB.officeAddress}\n📞 ${COMPANY_KB.phone}`;
+  }
+
+  // 9. All projects list
+  if (/project|list|all|venture|plot|villa|farm/.test(q)) {
+    return `✨ All ${PROJ.length} Ongoing Ventures:\n` + PROJ.map(p => `• ${p.n} – ${p.c} (${p.approvals})`).join("\n") + `\n\nType a project name (e.g. "Smart City", "Port City") for full details!`;
+  }
+
+  // 10. Pricing / Site Visit
+  if (/price|rate|cost|sq|visit|book/.test(q)) {
+    return `Latest pricing & plot availability kosam site visit book cheyandi – WhatsApp (${COMPANY_KB.phone}) or Project Desk (${COMPANY_KB.enquiryPhone}) tap cheyandi.`;
+  }
+
+  return `Namaste! Nenu Nyra ✦ Ask me about:\n• CEO / MD (${COMPANY_KB.ceo})\n• Office Location (Rajamahendravaram)\n• Rajahmundry (6) or Machilipatnam (4) projects\n• Specific projects (Smart City, SS Nagar, Farm Houses, Pride, Shine, Grand Villas, PNJ, Port City, VSK, Neo City)\n• NRI buying, RERA/RUDA approvals, or phone number!`;
 }
 
 function useReducedMotion() {
@@ -570,7 +742,7 @@ function StatCounter({ target, suffix = "", label, textMode = false }) {
   );
 }
 
-function TiltCard({ project, gallery = false, onAskNyra, customImg, customTag, customTitle, customDesc, customQuery }) {
+function TiltCard({ project, gallery = false, onOpenProject, customImg, customTag, customTitle, customDesc, customQuery, onAskNyra }) {
   const cardRef = useRef(null);
   const rm = useReducedMotion();
   const fine = !rm && matchMedia("(pointer:fine)").matches;
@@ -599,7 +771,7 @@ function TiltCard({ project, gallery = false, onAskNyra, customImg, customTag, c
   const desc = customDesc || `${project.c} · ${project.d}`;
   const imgSrc = customImg || project.img;
   const tag = customTag || (project.s === "cur" ? "Ongoing" : "Completed");
-  const query = customQuery || project?.n || title;
+  const photoCount = project?.gallery?.length || 0;
 
   const onMove = e => {
     if (!fine || !cardRef.current) return;
@@ -614,17 +786,25 @@ function TiltCard({ project, gallery = false, onAskNyra, customImg, customTag, c
     if (cardRef.current) cardRef.current.style.transform = "";
   };
 
+  const handleClick = () => {
+    if (project?.gallery && onOpenProject) {
+      onOpenProject(project);
+    } else if (onAskNyra) {
+      onAskNyra(customQuery || title);
+    }
+  };
+
   return (
     <article
       ref={cardRef}
-      data-q={query}
+      data-q={customQuery || title}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      onClick={() => onAskNyra(query)}
+      onClick={handleClick}
       className="card rv group relative bg-bg2 border border-[#d4af3733] overflow-hidden cursor-pointer flex flex-col"
     >
       <div
-        className={`ph relative overflow-hidden grid place-items-center ${gallery ? "h-[210px]" : "h-[180px]"}`}
+        className={`ph relative overflow-hidden grid place-items-center ${gallery ? "h-[220px]" : "h-[190px]"}`}
         style={{ background: `linear-gradient(135deg, ${project?.a || "#d4af37"}, ${project?.b || "#4a3708"})` }}
       >
         <Img
@@ -635,22 +815,27 @@ function TiltCard({ project, gallery = false, onAskNyra, customImg, customTag, c
         <div
           className={`absolute inset-0 z-[2] ${
             gallery
-              ? "bg-gradient-to-t from-black/80 via-black/35 to-black/25"
-              : "bg-gradient-to-t from-black/65 via-transparent to-black/20"
+              ? "bg-gradient-to-t from-black/85 via-black/35 to-black/20"
+              : "bg-gradient-to-t from-black/70 via-transparent to-black/20"
           }`}
         />
         {project?.logo && !gallery && (
-          <div className="absolute top-3 left-3 z-[2] w-11 h-11 rounded bg-black/75 border border-gold/50 p-1 backdrop-blur-sm">
+          <div className="absolute top-3 left-3 z-[2] w-11 h-11 rounded bg-black/80 border border-gold/50 p-1 backdrop-blur-sm">
             <Img src={project.logo} alt={`${title} logo`} className="w-full h-full object-contain" />
           </div>
         )}
+        {photoCount > 0 && (
+          <span className="absolute top-3 right-3 z-[2] text-[0.65rem] uppercase tracking-[0.12em] bg-black/80 border border-gold/50 text-gold2 px-2 py-1">
+            {photoCount} Photos ↗
+          </span>
+        )}
         {gallery && (
           <div className="relative z-[2] text-center px-4">
-            <span className="block text-white text-[1.05rem] tracking-[0.1em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+            <span className="block text-white text-[1.08rem] tracking-[0.1em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
               {title}
             </span>
             <span className="block text-[0.7rem] uppercase tracking-[0.2em] text-gold2 mt-1">
-              {project.c}
+              {project.c} · View {photoCount} Images
             </span>
           </div>
         )}
@@ -666,21 +851,165 @@ function TiltCard({ project, gallery = false, onAskNyra, customImg, customTag, c
             <span className="inline-block text-[0.65rem] uppercase tracking-[0.2em] border border-gold text-gold px-2.5 py-1">
               {tag}
             </span>
-            {project?.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener"
-                onClick={e => e.stopPropagation()}
-                className="text-[0.7rem] uppercase tracking-[0.15em] text-tx/80 hover:text-gold transition-colors"
-              >
-                Brochure / Site ↗
-              </a>
-            )}
+            {project?.gallery ? (
+              <span className="text-[0.7rem] uppercase tracking-[0.15em] text-gold2 group-hover:underline">
+                View Photos ({photoCount}) →
+              </span>
+            ) : null}
           </div>
         </div>
       )}
     </article>
+  );
+}
+
+function ProjectGalleryModal({ project, onClose, onAskNyra }) {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [project]);
+
+  useEffect(() => {
+    if (!project) return;
+    const onKey = e => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIdx(i => (i + 1) % project.gallery.length);
+      if (e.key === "ArrowLeft") setIdx(i => (i - 1 + project.gallery.length) % project.gallery.length);
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [project, onClose]);
+
+  if (!project) return null;
+  const photos = project.gallery || [{ src: project.img, cap: project.n }];
+  const current = photos[idx] || photos[0];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.n} Photo Gallery`}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      className="fixed inset-0 z-[105] bg-black/90 backdrop-blur-md grid place-items-center p-4 overflow-y-auto page-in"
+    >
+      <div className="relative w-[min(920px,95vw)] my-6 bg-bg2 border border-gold shadow-[0_25px_80px_#000]">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close project gallery"
+          className="absolute -top-11 right-0 w-9 h-9 bg-bg border border-gold text-gold text-lg grid place-items-center cursor-pointer hover:bg-gold hover:text-black transition-colors"
+        >
+          ×
+        </button>
+
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-[#d4af3733] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            {project.logo && (
+              <div className="w-11 h-11 bg-black border border-gold/50 p-1 shrink-0">
+                <Img src={project.logo} alt={`${project.n} logo`} className="w-full h-full object-contain" />
+              </div>
+            )}
+            <div>
+              <h2 className="gold text-lg sm:text-xl leading-tight">{project.n}</h2>
+              <p className="text-xs text-mut tracking-[0.08em]">{project.loc} · {project.approvals}</p>
+            </div>
+          </div>
+          <span className="text-[0.7rem] uppercase tracking-[0.18em] border border-gold/60 text-gold px-2.5 py-1">
+            {idx + 1} / {photos.length} Photos
+          </span>
+        </div>
+
+        {/* Main Viewer */}
+        <div className="relative bg-black h-[min(54vh,460px)] flex items-center justify-center overflow-hidden">
+          <Img
+            src={current.src}
+            alt={current.cap}
+            className="max-w-full max-h-full w-auto h-auto object-contain"
+          />
+          {photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setIdx(i => (i - 1 + photos.length) % photos.length)}
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-gold text-gold text-2xl grid place-items-center hover:bg-gold hover:text-black transition-colors cursor-pointer"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => setIdx(i => (i + 1) % photos.length)}
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-gold text-gold text-2xl grid place-items-center hover:bg-gold hover:text-black transition-colors cursor-pointer"
+              >
+                ›
+              </button>
+            </>
+          )}
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-5 py-3 text-center">
+            <p className="text-sm text-tx">{current.cap}</p>
+          </div>
+        </div>
+
+        {/* Thumbnail Strip */}
+        <div className="flex gap-2.5 overflow-x-auto px-5 py-3 bg-[#09090d] border-y border-[#d4af3722]">
+          {photos.map((ph, i) => (
+            <button
+              key={ph.src + i}
+              type="button"
+              onClick={() => setIdx(i)}
+              className={`shrink-0 w-20 h-14 overflow-hidden border-2 transition-all cursor-pointer ${
+                idx === i ? "border-gold scale-105" : "border-transparent opacity-60 hover:opacity-100"
+              }`}
+            >
+              <Img src={ph.src} alt={ph.cap} className="w-full h-full object-cover" />
+            </button>
+          ))}
+        </div>
+
+        {/* Project Details + CTAs */}
+        <div className="p-5 flex flex-col gap-3.5">
+          <p className="text-sm text-bodycopy leading-relaxed">{project.d}</p>
+          <div className="flex flex-wrap gap-2">
+            {project.highlights.map(h => (
+              <span key={h} className="text-[0.7rem] border border-[#d4af3744] bg-bg px-2.5 py-1 text-gold2">
+                ✦ {h}
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              href={waUrl(`Hi Pranav Developers, I would like plot details and a site visit for ${project.n}.`)}
+              target="_blank"
+              rel="noopener"
+              className="btn !px-5 !py-3 !text-[0.7rem]"
+            >
+              Book Site Visit (WhatsApp)
+            </a>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener"
+              className="btn !px-5 !py-3 !text-[0.7rem]"
+            >
+              Official Project Page ↗
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onAskNyra(project.n);
+              }}
+              className="btn !px-5 !py-3 !text-[0.7rem]"
+            >
+              Ask Nyra ✦
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -721,7 +1050,6 @@ function CustomCursor() {
       const hov = e.target.closest("a,button,.card,input,textarea,summary,[data-q]");
       ringRef.current?.classList.toggle("hov", !!hov);
 
-      // Magnetic buttons
       document.querySelectorAll(".btn").forEach(b => {
         const r = b.getBoundingClientRect();
         if (r.width === 0 && r.height === 0) return;
@@ -836,7 +1164,7 @@ function Navbar({ route }) {
   );
 }
 
-function HomePage({ onAskNyra, onOpenPop }) {
+function HomePage({ onOpenProject, onOpenPop }) {
   const orb1Ref = useRef(null);
   const orb2Ref = useRef(null);
   const rm = useReducedMotion();
@@ -861,16 +1189,9 @@ function HomePage({ onAskNyra, onOpenPop }) {
         style={{
           paddingTop: "calc(100px + env(safe-area-inset-top, 0px))",
           background:
-            "radial-gradient(circle at 50% 40%, #2a2108 0, transparent 55%), radial-gradient(circle at 80% 80%, #14102a 0, transparent 50%), #07070a"
+            "radial-gradient(circle at 50% 38%, #2a2108 0, transparent 55%), radial-gradient(circle at 80% 80%, #14102a 0, transparent 50%), #07070a"
         }}
       >
-        <Img
-          src="assets/entrance.png"
-          alt="Pranav Developers Gated Entrance"
-          className="absolute inset-0 w-full h-full object-cover opacity-[0.16] pointer-events-none z-0"
-          style={{ WebkitMaskImage: "linear-gradient(#000 45%, transparent)", maskImage: "linear-gradient(#000 45%, transparent)" }}
-        />
-
         <div ref={orb1Ref} className="absolute top-[10%] left-[5%] pointer-events-none z-[1] transition-transform duration-300 ease-out">
           <div className="orb w-[300px] h-[300px] rounded-full bg-gold" />
         </div>
@@ -879,29 +1200,32 @@ function HomePage({ onAskNyra, onOpenPop }) {
         </div>
 
         <div className="relative z-[2] max-w-[920px] flex flex-col items-center gap-6">
-          <div className="coin-stage w-[190px] h-[190px] mb-1">
-            <div className="coin w-full h-full relative" aria-hidden="true">
-              {[-8, -4, 0, 4, 8].map(z => (
-                <Img
-                  key={z}
-                  src="assets/logo.png"
-                  alt={z === 8 ? "Pranav Developers Emblem" : ""}
-                  className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_0_25px_#d4af3788]"
-                  style={{ transform: `translateZ(${z}px)` }}
-                />
-              ))}
+          {/* Single crisp 3D rotating emblem with soft golden radial glow (no stacked layers) */}
+          <div className="coin-stage relative w-[200px] h-[200px] grid place-items-center mb-1">
+            <div
+              className="pointer-events-none absolute -inset-12 rounded-full blur-2xl"
+              style={{
+                background: "radial-gradient(circle, rgba(212,175,55,0.42) 0%, rgba(212,175,55,0.14) 48%, transparent 74%)"
+              }}
+            />
+            <div className="coin relative z-[1] w-full h-full grid place-items-center">
+              <Img
+                src="assets/logo.png"
+                alt="Pranav Developers Emblem"
+                className="w-full h-full object-contain drop-shadow-[0_0_26px_rgba(212,175,55,0.75)]"
+              />
             </div>
           </div>
 
           <h1 className="gold text-[clamp(2.2rem,6vw,4.6rem)] leading-[1.12]">
             Building Trust. Creating Landmarks.
           </h1>
-          <p className="text-[0.72rem] sm:text-[0.8rem] uppercase tracking-[0.16em] sm:tracking-[0.3em] text-mut max-w-[720px] leading-[1.8]">
+          <p className="text-[0.72rem] sm:text-[0.8rem] uppercase tracking-[0.16em] sm:tracking-[0.3em] text-tx/85 max-w-[720px] leading-[1.8]">
             Pranav Developers · Premium Plots &amp; Gated Communities · NRI-Friendly Real Estate in India
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="#projects" className="btn">Explore Projects</a>
-            <button type="button" onClick={onOpenPop} className="btn">Watch Instagram Reels</button>
+            <button type="button" onClick={onOpenPop} className="btn">Watch Instagram Video</button>
           </div>
         </div>
       </div>
@@ -924,11 +1248,11 @@ function HomePage({ onAskNyra, onOpenPop }) {
       <div className="py-20 px-[6%] rv">
         <h2 className="gold text-[clamp(1.5rem,3vw,2.2rem)] text-center mb-3">Featured Projects</h2>
         <p className="text-center text-mut tracking-[0.1em] mb-12 text-[0.95rem]">
-          Rajahmundry &amp; Machilipatnam
+          Click any project to explore all photos, layouts &amp; location maps
         </p>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-[26px] max-w-[1200px] mx-auto" style={{ perspective: "1200px" }}>
           {PROJ.slice(0, 3).map(p => (
-            <TiltCard key={p.n} project={p} onAskNyra={onAskNyra} />
+            <TiltCard key={p.n} project={p} onOpenProject={onOpenProject} />
           ))}
         </div>
       </div>
@@ -997,7 +1321,6 @@ function HomePage({ onAskNyra, onOpenPop }) {
 }
 
 function AboutPage() {
-  const layers = Array.from({ length: 13 }, (_, idx) => idx - 6);
   return (
     <section className="page-in min-h-screen px-[6%] pb-20" style={{ paddingTop: "calc(110px + env(safe-area-inset-top, 0px))" }}>
       <h1 className="gold text-[clamp(1.6rem,3.6vw,2.6rem)] text-center mb-3.5">
@@ -1007,27 +1330,20 @@ function AboutPage() {
         Trusted real estate developers in Andhra Pradesh
       </p>
 
-      {/* 3D Logo Stack */}
+      {/* Single crisp 3D swaying emblem (no stacked layers) */}
       <div className="flex flex-col items-center mx-auto mb-14 text-center rv">
-        <div className="stack-stage w-[240px] h-[260px] grid place-items-center relative">
-          <div className="ring-glow absolute -inset-[22px] rounded-full border-2 border-[#d4af3799] pointer-events-none" />
-          <div className="stack-inner w-[200px] h-[200px] relative">
-            {layers.map(i => (
-              <Img
-                key={i}
-                src="assets/logo.png"
-                alt={i === 6 ? "Pranav Developers 3D Emblem" : ""}
-                className="absolute inset-0 w-full h-full object-contain"
-                style={{
-                  transform: `translateZ(${i * 3}px)`,
-                  filter: `brightness(${(0.35 + (i + 6) * (0.65 / 12)).toFixed(2)})`
-                }}
-              />
-            ))}
+        <div className="stack-stage w-[240px] h-[240px] grid place-items-center relative">
+          <div className="ring-glow absolute -inset-[16px] rounded-full border-2 border-[#d4af3799] pointer-events-none" />
+          <div className="stack-inner w-[190px] h-[190px] grid place-items-center p-3">
+            <Img
+              src="assets/logo.png"
+              alt="Pranav Developers Emblem"
+              className="w-full h-full object-contain drop-shadow-[0_0_24px_rgba(212,175,55,0.65)]"
+            />
           </div>
         </div>
-        <div className="ring-shadow w-[170px] h-[26px] rounded-full -mt-2.5 blur-[8px]" style={{ background: "radial-gradient(ellipse,#d4af3766,transparent 70%)" }} />
-        <div className="text-gold tracking-[0.35em] text-[1.1rem] mt-5">PRANAV DEVELOPERS</div>
+        <div className="ring-shadow w-[170px] h-[24px] rounded-full mt-2 blur-[8px]" style={{ background: "radial-gradient(ellipse,#d4af3766,transparent 70%)" }} />
+        <div className="text-gold tracking-[0.35em] text-[1.1rem] mt-4">PRANAV DEVELOPERS</div>
         <div className="uppercase text-[0.72rem] tracking-[0.18em] text-mut mt-2">
           Est. 2013 · Building Trust. Creating Landmarks.
         </div>
@@ -1045,7 +1361,7 @@ function AboutPage() {
             Leadership with Trust and Transparency
           </h2>
           <p className="text-bodycopy leading-[1.85] mb-3.5">
-            Founded in 2013 under the visionary leadership of <strong className="text-tx">Mr. N. L. Narasimham (M.B.A.)</strong>, Managing Director, Pranav Developers has grown into one of the most respected real estate developers in Rajahmundry and Machilipatnam.
+            Founded in 2013 under the visionary leadership of <strong className="text-tx">Mr. N. L. Narasimham (M.B.A.)</strong>, Managing Director &amp; CEO, Pranav Developers has grown into one of the most respected real estate developers in Rajahmundry and Machilipatnam.
           </p>
           <p className="text-bodycopy leading-[1.85] mb-3.5">
             Over more than a decade of ethical development, the company has successfully delivered <strong className="text-tx">20+ ventures</strong> across Coastal Andhra Pradesh, and today oversees <strong className="text-tx">six ongoing ventures in Rajahmundry</strong> and <strong className="text-tx">four in Machilipatnam</strong>—each anchored in clear titles, regulatory compliance, and lasting infrastructure.
@@ -1096,7 +1412,7 @@ function AboutPage() {
   );
 }
 
-function ProjectsPage({ onAskNyra }) {
+function ProjectsPage({ onOpenProject }) {
   const [city, setCity] = useState("All");
   const filtered = city === "All" ? PROJ : PROJ.filter(p => p.c === city);
 
@@ -1106,7 +1422,7 @@ function ProjectsPage({ onAskNyra }) {
         Our Projects – Plots, Villas &amp; Farm Houses in Rajahmundry &amp; Machilipatnam
       </h1>
       <p className="text-center text-mut tracking-[0.1em] mb-8">
-        Tap a card to ask Nyra for details or open the project brochure
+        Click any project card to browse all site photos, layouts, and location maps
       </p>
 
       <div className="flex flex-wrap justify-center gap-3 mb-10">
@@ -1128,7 +1444,7 @@ function ProjectsPage({ onAskNyra }) {
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-[26px] max-w-[1200px] mx-auto" style={{ perspective: "1200px" }}>
         {filtered.map(p => (
-          <TiltCard key={p.n} project={p} onAskNyra={onAskNyra} />
+          <TiltCard key={p.n} project={p} onOpenProject={onOpenProject} />
         ))}
       </div>
 
@@ -1219,17 +1535,19 @@ function NriPage() {
   );
 }
 
-function GalleryPage({ onAskNyra, onOpenPop }) {
+function GalleryPage({ onOpenProject, onOpenPop }) {
   return (
     <section className="page-in min-h-screen px-[6%] pb-20" style={{ paddingTop: "calc(110px + env(safe-area-inset-top, 0px))" }}>
       <h1 className="gold text-[clamp(1.6rem,3.6vw,2.6rem)] text-center mb-3.5">
         Gallery – Pranav Developers Projects
       </h1>
-      <p className="text-center text-mut tracking-[0.1em] mb-12">Project showcase</p>
+      <p className="text-center text-mut tracking-[0.1em] mb-12">
+        Click any venture to explore all project photos, layouts &amp; location maps
+      </p>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-[26px] max-w-[1200px] mx-auto" style={{ perspective: "1200px" }}>
         {PROJ.map(p => (
-          <TiltCard key={p.n} project={p} gallery onAskNyra={onAskNyra} />
+          <TiltCard key={p.n} project={p} gallery onOpenProject={onOpenProject} />
         ))}
       </div>
 
@@ -1247,7 +1565,7 @@ function GalleryPage({ onAskNyra, onOpenPop }) {
           <a href={waUrl("Hi Pranav Developers, I would like to schedule a site visit.")} target="_blank" rel="noopener" className="btn">
             WhatsApp Us
           </a>
-          <button type="button" onClick={onOpenPop} className="btn">Watch Instagram Reels</button>
+          <button type="button" onClick={onOpenPop} className="btn">Watch Instagram Video</button>
         </div>
       </div>
     </section>
@@ -1270,7 +1588,7 @@ function BlogPage({ onAskNyra }) {
       desc: "Understanding statutory approvals, LP numbers, and link documents ensures your plot purchase is 100% secure and bank-ready.",
       tag: "Legal",
       img: "assets/srivari-layout.jpg",
-      query: "projects",
+      query: "RERA & RUDA approvals",
       a: "#7fa6e0",
       b: "#1d3a7a"
     },
@@ -1534,7 +1852,7 @@ function NyraChat({ open, setOpen, messages, typing, onSend }) {
     <div
       role="dialog"
       aria-label="Nyra Assistant"
-      className="fixed right-5 z-[70] w-[min(360px,calc(100vw-40px))] h-[min(500px,calc(100vh-190px))] bg-[#0b0b10] border border-gold shadow-[0_20px_60px_#000] flex flex-col page-in"
+      className="fixed right-5 z-[70] w-[min(370px,calc(100vw-40px))] h-[min(520px,calc(100vh-190px))] bg-[#0b0b10] border border-gold shadow-[0_20px_60px_#000] flex flex-col page-in"
       style={{ bottom: "calc(165px + env(safe-area-inset-bottom, 0px))" }}
     >
       <div className="px-4 py-3 border-b border-[#d4af3744] flex items-center gap-2.5">
@@ -1550,11 +1868,11 @@ function NyraChat({ open, setOpen, messages, typing, onSend }) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 text-[0.86rem]">
+      <div className="flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 text-[0.84rem]">
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`px-3 py-2.5 max-w-[85%] leading-[1.55] whitespace-pre-line ${
+            className={`px-3 py-2.5 max-w-[88%] leading-[1.55] whitespace-pre-line ${
               m.from === "bot"
                 ? "self-start bg-bg2 border-l-2 border-gold text-tx"
                 : "self-end bg-gold text-black"
@@ -1572,12 +1890,12 @@ function NyraChat({ open, setOpen, messages, typing, onSend }) {
       </div>
 
       <div className="flex flex-wrap gap-1.5 px-3 py-2 border-t border-[#d4af3733]">
-        {["Smart City", "Port City", "All Projects", "Phone Number", "Price"].map(chip => (
+        {["CEO / MD", "Office Location", "Rajahmundry", "Machilipatnam", "Srivari Smart City", "NRI Buying", "Phone"].map(chip => (
           <button
             key={chip}
             type="button"
             onClick={() => onSend(chip)}
-            className="border border-[#d4af3766] text-tx text-[0.7rem] px-2.5 py-1 bg-transparent hover:border-gold hover:text-gold transition-colors cursor-pointer"
+            className="border border-[#d4af3766] text-tx text-[0.68rem] px-2.5 py-1 bg-transparent hover:border-gold hover:text-gold transition-colors cursor-pointer"
           >
             {chip}
           </button>
@@ -1590,7 +1908,7 @@ function NyraChat({ open, setOpen, messages, typing, onSend }) {
           type="text"
           value={input}
           onChange={e => setInput(e.target.value)}
-          placeholder="Ask about projects or phone..."
+          placeholder="Ask about CEO, location, projects..."
           aria-label="Message Nyra"
           className="flex-1 bg-transparent border-0 text-tx px-3.5 py-3 text-[0.88rem] outline-none"
         />
@@ -1712,6 +2030,7 @@ function App() {
   };
 
   const [route, setRoute] = useState(getHashRoute);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -1774,7 +2093,10 @@ function App() {
     if (!greeted) {
       setGreeted(true);
       setMessages([
-        { from: "bot", text: "Namaste! Nyra here ✦ Projects gurinchi leda phone number gurinchi adagandi." }
+        {
+          from: "bot",
+          text: "Namaste! Nyra here ✦ Ask me about Pranav Developers' CEO/MD, office location, RERA/RUDA/MUDA projects, NRI support, or phone number."
+        }
       ]);
     }
   }, [greeted]);
@@ -1787,7 +2109,7 @@ function App() {
       setChatOpen(true);
       setMessages(prev => {
         const base = !greeted
-          ? [{ from: "bot", text: "Namaste! Nyra here ✦ Projects gurinchi leda phone number gurinchi adagandi." }]
+          ? [{ from: "bot", text: "Namaste! Nyra here ✦ Ask me about Pranav Developers' CEO/MD, office location, RERA/RUDA/MUDA projects, NRI support, or phone number." }]
           : prev;
         return [...base, { from: "usr", text: msg }];
       });
@@ -1812,12 +2134,12 @@ function App() {
       <Navbar route={route} />
 
       <main className="relative z-[2]">
-        {route === "home" && <HomePage onAskNyra={askProject} onOpenPop={() => setPopOpen(true)} />}
+        {route === "home" && <HomePage onOpenProject={setSelectedProject} onOpenPop={() => setPopOpen(true)} />}
         {route === "about" && <AboutPage />}
-        {route === "projects" && <ProjectsPage onAskNyra={askProject} />}
+        {route === "projects" && <ProjectsPage onOpenProject={setSelectedProject} />}
         {route === "previous" && <PreviousPage />}
         {route === "nri" && <NriPage />}
-        {route === "gallery" && <GalleryPage onAskNyra={askProject} onOpenPop={() => setPopOpen(true)} />}
+        {route === "gallery" && <GalleryPage onOpenProject={setSelectedProject} onOpenPop={() => setPopOpen(true)} />}
         {route === "blog" && <BlogPage onAskNyra={askProject} />}
         {route === "contact" && <ContactPage />}
       </main>
@@ -1846,7 +2168,7 @@ function App() {
           className="fixed right-[92px] z-[61] bg-bg2 border border-gold text-tx px-3.5 py-2.5 text-[0.8rem] shadow-[0_10px_30px_#000] cursor-pointer hidden sm:block"
           style={{ bottom: "calc(108px + env(safe-area-inset-bottom, 0px))" }}
         >
-          Ask Nyra about plots ✦
+          Ask Nyra about CEO, location &amp; plots ✦
         </button>
       )}
 
@@ -1873,6 +2195,12 @@ function App() {
         messages={messages}
         typing={typing}
         onSend={sendToNyra}
+      />
+
+      <ProjectGalleryModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onAskNyra={askProject}
       />
 
       <InstagramPopupModal open={popOpen} onClose={() => setPopOpen(false)} />
