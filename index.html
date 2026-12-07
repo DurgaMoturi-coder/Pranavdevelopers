@@ -584,6 +584,16 @@ const NAV_ITEMS = [
 
 const REEL_SLIDES = [
   {
+    type: "video",
+    title: "PNJ Township · Instagram Reel (@pranav.developers)",
+    subtitle: "MUDA-approved gated community · Hussainpalem, Machilipatnam",
+    src: "assets/pnj-township-reel.mp4",
+    poster: "assets/proj-pnj.jpg",
+    extUrl: IG_URL,
+    extLabel: "Follow @pranav.developers ↗"
+  },
+  {
+    type: "iframe",
     title: "Pranav Developers · Instagram Video & Reels (@pranav.developers)",
     subtitle: "Live Instagram feed & site reels linked from pranavdevelopers.info",
     src: IG_EMBED_URL,
@@ -591,6 +601,7 @@ const REEL_SLIDES = [
     extLabel: "Open Instagram Reels ↗"
   },
   {
+    type: "iframe",
     title: "All Ventures Showcase · pranavdevelopers.info",
     subtitle: "Official overview video embedded on pranavdevelopers.info",
     src: CANVA_EMBED_URL,
@@ -1965,15 +1976,29 @@ function InstagramPopupModal({ open, onClose }) {
             </div>
           </div>
 
-          <div className="h-[min(62vh,540px)] border border-gold bg-black relative overflow-hidden">
-            <iframe
-              key={current.src}
-              src={current.src}
-              title={current.title}
-              allow="autoplay; encrypted-media; fullscreen"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
+          <div className="h-[min(62vh,540px)] border border-gold bg-black relative overflow-hidden grid place-items-center">
+            {current.type === "video" ? (
+              <video
+                key={current.src}
+                src={current.src}
+                poster={current.poster}
+                controls
+                autoPlay
+                muted
+                playsInline
+                loop
+                className="w-full h-full object-contain bg-black"
+              />
+            ) : (
+              <iframe
+                key={current.src}
+                src={current.src}
+                title={current.title}
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            )}
           </div>
 
           <div className="flex items-center justify-center gap-3.5 mt-3">
